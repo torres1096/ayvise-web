@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AYVISE Ingeniería | Geotecnia, estructuras y cimentaciones</title>
+  <meta name="description" content="AYVISE Ingeniería: firma técnica especializada en geotecnia, estructuras, cimentaciones e interacción suelo-estructura." />
+  <style>
+    :root {
+      --red: rgba(237, 27, 36, 1);
+      --blue: rgba(42, 80, 163, 1);
+      --black: #111111;
+      --white: #ffffff;
+      --gray-1: #f7f7f7;
+      --gray-2: #e8e8e8;
+      --gray-3: #6b7280;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+      --max: 1180px;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Verdana, Tahoma, sans-serif;
+      color: var(--black);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+
+    .topbar {
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      background: var(--white);
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 22px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .mark {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .mark span {
+      width: 24px;
+      height: 78px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, var(--blue) 0%, var(--blue) 55%, var(--red) 55%, var(--red) 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .brand h1 {
+      margin: 0;
+      color: var(--blue);
+      font-size: 2.2rem;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .brand .sub {
+      margin-top: 6px;
+      color: var(--red);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      font-size: 1rem;
+    }
+
+    .brand .desc {
+      margin-top: 6px;
+      color: rgba(0,0,0,0.55);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.78rem;
+    }
+
+    .contact-mini {
+      display: grid;
+      gap: 6px;
+      font-size: 0.98rem;
+      color: rgba(0,0,0,0.75);
+    }
+
+    .contact-mini strong { font-weight: 700; }
+
+    .nav {
+      background: var(--blue);
+      border-top: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav a {
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 16px 18px;
+    }
+
+    .nav a.active,
+    .nav a:hover { background: rgba(255,255,255,0.1); }
+    .nav a.home { background: var(--red); }
+
+    .hero {
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      min-height: 520px;
+    }
+
+    .hero-copy {
+      padding: 84px 0 84px;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      font-weight: 700;
+      font-size: 0.78rem;
+      color: rgba(0,0,0,0.42);
+    }
+
+    .hero h2 {
+      margin: 16px 0 0;
+      font-size: clamp(2.6rem, 6vw, 4.8rem);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      max-width: 720px;
+    }
+
+    .hero h2 .blue { color: var(--blue); }
+    .hero h2 .red { color: var(--red); }
+
+    .line {
+      width: 92px;
+      height: 4px;
+      background: var(--red);
+      margin: 22px 0 0;
+    }
+
+    .hero p {
+      max-width: 700px;
+      font-size: 1.2rem;
+      color: rgba(0,0,0,0.72);
+      margin-top: 28px;
+    }
+
+    .cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.83rem;
+    }
+
+    .btn-primary { background: var(--red); color: var(--white); }
+    .btn-secondary { border: 1px solid rgba(0,0,0,0.14); background: var(--white); }
+
+    .hero-visual {
+      position: relative;
+      background: var(--black);
+      min-height: 520px;
+    }
+
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.76) 32%, rgba(255,255,255,0) 33%);
+    }
+
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 84px;
+      height: 100%;
+      background: var(--red);
+      clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    }
+
+    .hero-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px;
+      color: rgba(255,255,255,0.55);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    section { scroll-margin-top: 90px; }
+
+    .section-soft {
+      border-top: 1px solid rgba(0,0,0,0.08);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      background: var(--gray-1);
+      padding: 72px 0;
+    }
+
+    .section {
+      padding: 82px 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      gap: 36px;
+      grid-template-columns: 0.95fr 1.05fr;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 34px;
+    }
+
+    .section h3.title {
+      margin: 14px 0 0;
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      line-height: 1.08;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+    }
+
+    .lead {
+      margin-top: 22px;
+      font-size: 1.16rem;
+      color: rgba(0,0,0,0.72);
+    }
+
+    .section-center {
+      text-align: center;
+    }
+
+    .section-center .title { margin-left: auto; margin-right: auto; }
+    .section-center .line { margin-left: auto; margin-right: auto; }
+
+    .services {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .service {
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 30px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .service-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.4rem;
+      flex: 0 0 auto;
+    }
+
+    .service:nth-child(odd) .service-icon {
+      background: rgba(42, 80, 163, 0.08);
+      color: var(--blue);
+    }
+
+    .service:nth-child(even) .service-icon {
+      background: rgba(237, 27, 36, 0.08);
+      color: var(--red);
+    }
+
+    .service h4 {
+      margin: 0;
+      font-size: 1.35rem;
+      text-transform: uppercase;
+    }
+
+    .service:nth-child(odd) h4 { color: var(--blue); }
+    .service:nth-child(even) h4 { color: var(--red); }
+
+    .service p {
+      margin: 12px 0 0;
+      color: rgba(0,0,0,0.72);
+      font-size: 1.02rem;
+    }
+
+    .dark {
+      background: var(--black);
+      color: var(--white);
+      padding: 82px 0;
+    }
+
+    .dark-grid {
+      display: grid;
+      gap: 34px;
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: start;
+    }
+
+    .dark .eyebrow { color: rgba(255,255,255,0.42); }
+    .dark .lead { color: rgba(255,255,255,0.72); }
+
+    .focus-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .focus-item {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      margin-top: 11px;
+      flex: 0 0 auto;
+    }
+
+    .focus-item p {
+      margin: 0;
+      font-size: 1.04rem;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .projects {
+      margin-top: 44px;
+      display: grid;
+      gap: 22px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .project {
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .project-media {
+      height: 210px;
+      background: #dedede;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: rgba(0,0,0,0.35);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      padding: 20px;
+    }
+
+    .project-body { padding: 26px; }
+
+    .project h4 {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--blue);
+    }
+
+    .project .subline {
+      margin-top: 8px;
+      color: var(--red);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-weight: 700;
+    }
+
+    .project p {
+      margin-top: 16px;
+      color: rgba(0,0,0,0.72);
+      font-size: 1rem;
+    }
+
+    .why-contact {
+      display: grid;
+      grid-template-columns: 1fr 0.95fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    .reasons {
+      margin-top: 28px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .reason {
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .reason .check {
+      font-weight: 700;
+      color: var(--blue);
+      font-size: 1.1rem;
+      margin-top: 2px;
+    }
+
+    .reason p {
+      margin: 0;
+      color: rgba(0,0,0,0.75);
+      font-size: 1.03rem;
+    }
+
+    .contact-box {
+      position: relative;
+      overflow: hidden;
+      background: var(--blue);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 34px;
+      box-shadow: 0 18px 40px rgba(42, 80, 163, 0.28);
+    }
+
+    .contact-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 96px;
+      height: 100%;
+      background: rgba(255,255,255,0.1);
+      clip-path: polygon(0 0, 100% 0, 45% 100%, 0 100%);
+    }
+
+    .contact-box > * { position: relative; }
+    .contact-box .eyebrow { color: rgba(255,255,255,0.5); }
+    .contact-box h3 {
+      margin: 14px 0 0;
+      font-size: 2.2rem;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .contact-box .line { margin-top: 18px; }
+
+    .contact-box p {
+      margin-top: 24px;
+      color: rgba(255,255,255,0.86);
+      font-size: 1.08rem;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 24px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    footer {
+      background: var(--black);
+      color: var(--white);
+      padding: 24px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.82);
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .grid-2,
+      .dark-grid,
+      .why-contact { grid-template-columns: 1fr; }
+
+      .projects { grid-template-columns: 1fr; }
+      .services { grid-template-columns: 1fr; }
+      .hero-copy { padding: 64px 0 48px; }
+      .hero-visual { min-height: 340px; }
+    }
+
+    @media (max-width: 640px) {
+      .container { width: min(var(--max), calc(100% - 24px)); }
+      .topbar-inner { padding: 18px 0; }
+      .brand h1 { font-size: 1.7rem; }
+      .brand .sub { font-size: 0.85rem; }
+      .hero p, .lead { font-size: 1rem; }
+      .service, .card, .contact-box, .project-body { padding: 22px; }
+      .nav a { padding: 14px 12px; font-size: 0.74rem; }
+      .footer-inner { font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="logo-ayvise.png" alt="Logo corporativo AYVISE" style="width: 220px; height: auto; display: block;" />
+        <div>
+          <h1>AYVISE</h1>
+          <div class="sub">INGENIERÍA</div>
+          <div class="desc">Geotecnia · Estructuras · Cimentaciones</div>
+        </div>
+      </div>
+      <div class="contact-mini">
+        <strong>direccion@ayvise.com</strong>
+        <strong>administracion@ayvise.com</strong>
+        <strong>222 126 67 66</strong>
+      </div>
+    </div>
+    <nav class="nav">
+      <div class="container nav-inner">
+        <a class="home" href="#inicio">Inicio</a>
+        <a href="#perfil">Perfil</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#enfoque">Enfoque</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Firma técnica especializada</div>
+          <h2>Ingeniería que conecta <span class="blue">suelo</span>, <span class="red">cimentación</span> y estructura.</h2>
+          <div class="line"></div>
+          <p>Soluciones geotécnicas y estructurales enfocadas en comportamiento real del subsuelo, definición de cimentaciones y criterios integrales de diseño.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#servicios">Ver servicios</a>
+            <a class="btn btn-secondary" href="#contacto">Contacto</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-placeholder">Aquí puede integrarse la imagen principal de obra, supervisión o proyecto emblemático.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="perfil" class="section-soft">
+      <div class="container grid-2">
+        <div>
+          <div class="eyebrow">Perfil</div>
+          <h3 class="title">AYVISE Ingeniería</h3>
+          <p class="lead">Firma orientada a geotecnia, estructuras y diseño de cimentaciones con énfasis en interacción suelo–estructura.</p>
+        </div>
+        <div class="card">
+          <p class="lead" style="margin-top:0;">
+            AYVISE integra exploración, interpretación de información de campo, análisis geotécnico y criterio estructural para respaldar decisiones de proyecto con una visión técnica completa. El objetivo no es emitir recomendaciones aisladas, sino definir soluciones consistentes con el comportamiento real del sitio y la respuesta esperada de la estructura.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios" class="section">
+      <div class="container section-center">
+        <div class="eyebrow">Servicios principales</div>
+        <h3 class="title">Capacidades técnicas</h3>
+        <div class="line"></div>
+        <div class="services">
+          <article class="service">
+            <div class="service-icon">▣</div>
+            <div>
+              <h4>Ingeniería geotécnica</h4>
+              <p>Estudios de mecánica de suelos, exploración geotécnica, ensayes de laboratorio, capacidad de carga y análisis de asentamientos.</p>
+            </div>
+          </article>
+          <article class="service">
+            <div class="service-icon">◫</div>
+            <div>
+              <h4>Diseño de cimentaciones</h4>
+              <p>Diseño de zapatas, losas, pilas y pilotes; revisión y compatibilización con criterios estructurales y geotécnicos.</p>
+            </div>
+          </article>
+          <article class="service">
+            <div class="service-icon">△</div>
+            <div>
+              <h4>Interacción suelo–estructura</h4>
+              <p>Modelación del sistema suelo–cimentación–estructura, módulos de reacción y análisis de asentamientos diferenciales.</p>
+            </div>
+          </article>
+          <article class="service">
+            <div class="service-icon">▤</div>
+            <div>
+              <h4>Diseño y revisión estructural</h4>
+              <p>Análisis y diseño de elementos estructurales con integración de criterios geotécnicos y de desempeño real.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="enfoque" class="dark">
+      <div class="container dark-grid">
+        <div>
+          <div class="eyebrow">Enfoque</div>
+          <h3 class="title">Diferenciación técnica</h3>
+          <div class="line"></div>
+          <p class="lead">El valor de AYVISE no está en ofrecer servicios genéricos, sino en integrar geotecnia y estructura como un solo criterio de decisión para proyecto.</p>
+        </div>
+        <div class="focus-list">
+          <div class="focus-item"><span class="dot" style="background: var(--blue);"></span><p>Integración entre geotecnia y estructura.</p></div>
+          <div class="focus-item"><span class="dot" style="background: var(--red);"></span><p>Soluciones de cimentación respaldadas por análisis técnico.</p></div>
+          <div class="focus-item"><span class="dot" style="background: var(--blue);"></span><p>Criterio aplicado al comportamiento real del subsuelo.</p></div>
+          <div class="focus-item"><span class="dot" style="background: var(--red);"></span><p>Comunicación clara para clientes, proyectistas y supervisión.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyectos" class="section">
+      <div class="container section-center">
+        <div class="eyebrow">Proyectos</div>
+        <h3 class="title">Líneas de experiencia</h3>
+        <div class="line"></div>
+        <div class="projects">
+          <article class="project">
+            <div class="project-media">Imagen / evidencia técnica 1</div>
+            <div class="project-body">
+              <h4>Infraestructura de transporte</h4>
+              <div class="subline">Exploración, parámetros de diseño y soporte geotécnico</div>
+              <p>Participación en evaluación de condiciones de subsuelo, interpretación de información de campo y revisión de soluciones de cimentación.</p>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-media">Imagen / evidencia técnica 2</div>
+            <div class="project-body">
+              <h4>Edificación y desarrollos</h4>
+              <div class="subline">Estudios geotécnicos para proyectos habitacionales y comerciales</div>
+              <p>Definición de estratigrafía, capacidad de carga, asentamientos y recomendaciones de cimentación para estructuras de concreto y acero.</p>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-media">Imagen / evidencia técnica 3</div>
+            <div class="project-body">
+              <h4>Revisión técnica de proyectos</h4>
+              <div class="subline">Compatibilización entre modelo estructural y condiciones geotécnicas</div>
+              <p>Acompañamiento en interpretación, revisión y ajuste de criterios de diseño con enfoque integral suelo–cimentación–estructura.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-soft">
+      <div class="container why-contact">
+        <div>
+          <div class="eyebrow">Por qué AYVISE</div>
+          <h3 class="title">Razones para elegirnos</h3>
+          <div class="line"></div>
+          <div class="reasons">
+            <div class="reason"><span class="check">✓</span><p>Firma técnica orientada a geotecnia y estructuras, no a servicios genéricos.</p></div>
+            <div class="reason"><span class="check">✓</span><p>Decisiones de cimentación basadas en análisis y no solo en descripción de resultados.</p></div>
+            <div class="reason"><span class="check">✓</span><p>Enfoque en interacción suelo–estructura como criterio diferenciador.</p></div>
+            <div class="reason"><span class="check">✓</span><p>Acompañamiento técnico desde la exploración hasta la interpretación para proyecto.</p></div>
+          </div>
+        </div>
+        <aside id="contacto" class="contact-box">
+          <div class="eyebrow">Contacto</div>
+          <h3>Hablemos de tu proyecto</h3>
+          <div class="line"></div>
+          <p>Si necesitas soporte geotécnico, revisión estructural o definición de criterios de cimentación, podemos ayudarte.</p>
+          <div class="contact-list">
+            <div>direccion@ayvise.com</div>
+            <div>administracion@ayvise.com</div>
+            <div>222 126 67 66</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Diagonal 18 A Sur #11716-2, Fraccionamiento Los Héroes, Puebla, Pue. C.P. 72580</div>
+      <div>© 2026 AYVISE Ingeniería. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+</body>
+</html>
