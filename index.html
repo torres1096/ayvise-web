@@ -1,743 +1,1786 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AYVISE Ingeniería | Geotecnia, estructuras y cimentaciones</title>
-  <meta name="description" content="AYVISE Ingeniería: firma técnica especializada en geotecnia, estructuras, cimentaciones e interacción suelo-estructura." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AYV | Geotecnia · Estructuras · Cimentaciones</title>
+  <meta
+    name="description"
+    content="AYV presenta proyectos representativos de geotecnia, estructuras, cimentaciones e interacción suelo-estructura con evidencia técnica real de campo y obra."
+  >
   <style>
     :root {
       --red: rgba(237, 27, 36, 1);
       --blue: rgba(42, 80, 163, 1);
-      --black: #111111;
+      --text: #111111;
+      --muted: #4f4f4f;
+      --soft: #f3f5f8;
+      --line: #d9dde4;
       --white: #ffffff;
-      --gray-1: #f7f7f7;
-      --gray-2: #e8e8e8;
-      --gray-3: #6b7280;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
-      --max: 1180px;
-      --radius: 14px;
+      --black: #000000;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --max-width: 1160px;
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      font-family: Verdana, Tahoma, sans-serif;
-      color: var(--black);
-      background: var(--white);
-      line-height: 1.6;
+      font-family: Verdana, Tahoma;
+      color: var(--text);
+      background:
+        linear-gradient(180deg, rgba(42, 80, 163, 0.04) 0%, rgba(42, 80, 163, 0) 18%),
+        linear-gradient(180deg, rgba(237, 27, 36, 0.03) 0%, rgba(237, 27, 36, 0) 22%),
+        #f7f8fa;
     }
 
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; }
-    .container { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
-
-    .topbar {
-      border-bottom: 1px solid rgba(0,0,0,0.08);
-      background: var(--white);
+    img {
+      display: block;
+      max-width: 100%;
     }
 
-    .topbar-inner {
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+
+    .header-inner {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 24px;
-      padding: 22px 0;
+      justify-content: space-between;
+      gap: 20px;
       flex-wrap: wrap;
+      padding: 16px 0;
     }
 
     .brand {
       display: flex;
-      gap: 16px;
       align-items: center;
+      gap: 16px;
+      min-width: 0;
     }
 
-    .mark {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
+    .brand-logo {
+      width: 84px;
+      height: auto;
+      flex: 0 0 auto;
     }
 
-    .mark span {
-      width: 24px;
-      height: 78px;
-      border-radius: 3px;
-      background: linear-gradient(180deg, var(--blue) 0%, var(--blue) 55%, var(--red) 55%, var(--red) 100%);
-      box-shadow: var(--shadow);
+    .brand-copy {
+      min-width: 0;
     }
 
-    .brand h1 {
+    .brand-name {
       margin: 0;
-      color: var(--blue);
-      font-size: 2.2rem;
-      line-height: 1;
-      letter-spacing: -0.03em;
-    }
-
-    .brand .sub {
-      margin-top: 6px;
-      color: var(--red);
+      font-family: Tahoma, Verdana;
+      font-size: 1.65rem;
+      line-height: 1.1;
+      letter-spacing: 0.08em;
       font-weight: 700;
-      letter-spacing: 0.18em;
-      font-size: 1rem;
     }
 
-    .brand .desc {
-      margin-top: 6px;
-      color: rgba(0,0,0,0.55);
+    .brand-line {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.45;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
-      font-size: 0.78rem;
     }
 
-    .contact-mini {
+    .header-tools {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .header-meta {
       display: grid;
-      gap: 6px;
-      font-size: 0.98rem;
-      color: rgba(0,0,0,0.75);
+      gap: 3px;
+      text-align: right;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.45;
     }
-
-    .contact-mini strong { font-weight: 700; }
 
     .nav {
-      background: var(--blue);
-      border-top: 1px solid rgba(0,0,0,0.08);
-    }
-
-    .nav-inner {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     .nav a {
-      color: var(--white);
-      font-size: 0.82rem;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 16px 18px;
+      transition: 180ms ease;
     }
 
-    .nav a.active,
-    .nav a:hover { background: rgba(255,255,255,0.1); }
-    .nav a.home { background: var(--red); }
+    .nav a:hover,
+    .nav a:focus-visible {
+      border-color: var(--line);
+      background: var(--white);
+    }
 
     .hero {
-      background: var(--white);
-      overflow: hidden;
+      padding: 44px 0 28px;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      min-height: 520px;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .panel,
+    .focus-card,
+    .project-card,
+    .project-section,
+    .contact-card,
+    .method-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
     }
 
     .hero-copy {
-      padding: 84px 0 84px;
+      padding: 34px;
     }
 
     .eyebrow {
-      text-transform: uppercase;
-      letter-spacing: 0.24em;
+      margin: 0 0 12px;
+      color: var(--blue);
+      font-size: 0.82rem;
       font-weight: 700;
-      font-size: 0.78rem;
-      color: rgba(0,0,0,0.42);
-    }
-
-    .hero h2 {
-      margin: 16px 0 0;
-      font-size: clamp(2.6rem, 6vw, 4.8rem);
-      line-height: 1.04;
-      letter-spacing: -0.04em;
-      max-width: 720px;
-    }
-
-    .hero h2 .blue { color: var(--blue); }
-    .hero h2 .red { color: var(--red); }
-
-    .line {
-      width: 92px;
-      height: 4px;
-      background: var(--red);
-      margin: 22px 0 0;
-    }
-
-    .hero p {
-      max-width: 700px;
-      font-size: 1.2rem;
-      color: rgba(0,0,0,0.72);
-      margin-top: 28px;
-    }
-
-    .cta {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-top: 34px;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 15px 24px;
-      border-radius: 8px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      font-size: 0.83rem;
-    }
-
-    .btn-primary { background: var(--red); color: var(--white); }
-    .btn-secondary { border: 1px solid rgba(0,0,0,0.14); background: var(--white); }
-
-    .hero-visual {
-      position: relative;
-      background: var(--black);
-      min-height: 520px;
-    }
-
-    .hero-visual::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(125deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.76) 32%, rgba(255,255,255,0) 33%);
-    }
-
-    .hero-visual::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 84px;
-      height: 100%;
-      background: var(--red);
-      clip-path: polygon(100% 0, 100% 100%, 0 100%);
-    }
-
-    .hero-placeholder {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 30px;
-      color: rgba(255,255,255,0.55);
-      text-transform: uppercase;
       letter-spacing: 0.18em;
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-
-    section { scroll-margin-top: 90px; }
-
-    .section-soft {
-      border-top: 1px solid rgba(0,0,0,0.08);
-      border-bottom: 1px solid rgba(0,0,0,0.08);
-      background: var(--gray-1);
-      padding: 72px 0;
-    }
-
-    .section {
-      padding: 82px 0;
-    }
-
-    .grid-2 {
-      display: grid;
-      gap: 36px;
-      grid-template-columns: 0.95fr 1.05fr;
-      align-items: start;
-    }
-
-    .card {
-      background: var(--white);
-      border: 1px solid rgba(0,0,0,0.08);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 34px;
-    }
-
-    .section h3.title {
-      margin: 14px 0 0;
-      font-size: clamp(2rem, 4vw, 3.3rem);
-      line-height: 1.08;
       text-transform: uppercase;
+    }
+
+    .hero-title,
+    .section-title,
+    .project-title,
+    .contact-title {
+      margin: 0;
+      font-family: Tahoma, Verdana;
+      font-weight: 700;
       letter-spacing: -0.03em;
     }
 
-    .lead {
-      margin-top: 22px;
-      font-size: 1.16rem;
-      color: rgba(0,0,0,0.72);
+    .hero-title {
+      font-size: clamp(2.1rem, 4vw, 3.65rem);
+      line-height: 1.05;
+      max-width: 12ch;
     }
 
-    .section-center {
-      text-align: center;
-    }
-
-    .section-center .title { margin-left: auto; margin-right: auto; }
-    .section-center .line { margin-left: auto; margin-right: auto; }
-
-    .services {
-      margin-top: 44px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
-    }
-
-    .service {
-      background: var(--white);
-      border: 1px solid rgba(0,0,0,0.08);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 30px;
-      display: flex;
-      gap: 18px;
-      align-items: flex-start;
-    }
-
-    .service-icon {
-      width: 58px;
-      height: 58px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 1.4rem;
-      flex: 0 0 auto;
-    }
-
-    .service:nth-child(odd) .service-icon {
-      background: rgba(42, 80, 163, 0.08);
-      color: var(--blue);
-    }
-
-    .service:nth-child(even) .service-icon {
-      background: rgba(237, 27, 36, 0.08);
+    .hero-title .accent {
       color: var(--red);
     }
 
-    .service h4 {
-      margin: 0;
-      font-size: 1.35rem;
-      text-transform: uppercase;
-    }
-
-    .service:nth-child(odd) h4 { color: var(--blue); }
-    .service:nth-child(even) h4 { color: var(--red); }
-
-    .service p {
-      margin: 12px 0 0;
-      color: rgba(0,0,0,0.72);
-      font-size: 1.02rem;
-    }
-
-    .dark {
-      background: var(--black);
-      color: var(--white);
-      padding: 82px 0;
-    }
-
-    .dark-grid {
-      display: grid;
-      gap: 34px;
-      grid-template-columns: 0.9fr 1.1fr;
-      align-items: start;
-    }
-
-    .dark .eyebrow { color: rgba(255,255,255,0.42); }
-    .dark .lead { color: rgba(255,255,255,0.72); }
-
-    .focus-list {
-      display: grid;
-      gap: 14px;
-    }
-
-    .focus-item {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-    }
-
-    .dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      margin-top: 11px;
-      flex: 0 0 auto;
-    }
-
-    .focus-item p {
-      margin: 0;
-      font-size: 1.04rem;
-      color: rgba(255,255,255,0.85);
-    }
-
-    .projects {
-      margin-top: 44px;
-      display: grid;
-      gap: 22px;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .project {
-      border: 1px solid rgba(0,0,0,0.08);
-      border-radius: var(--radius);
-      overflow: hidden;
-      background: var(--white);
-      box-shadow: var(--shadow);
-    }
-
-    .project-media {
-      height: 210px;
-      background: #dedede;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      color: rgba(0,0,0,0.35);
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      padding: 20px;
-    }
-
-    .project-body { padding: 26px; }
-
-    .project h4 {
-      margin: 0;
-      font-size: 1.45rem;
-      color: var(--blue);
-    }
-
-    .project .subline {
-      margin-top: 8px;
-      color: var(--red);
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      font-weight: 700;
-    }
-
-    .project p {
-      margin-top: 16px;
-      color: rgba(0,0,0,0.72);
+    .hero-lead,
+    .section-copy,
+    .project-summary,
+    .project-description,
+    .contact-copy {
+      color: var(--muted);
+      line-height: 1.8;
       font-size: 1rem;
     }
 
-    .why-contact {
-      display: grid;
-      grid-template-columns: 1fr 0.95fr;
-      gap: 34px;
-      align-items: start;
+    .hero-lead {
+      margin: 18px 0 0;
+      max-width: 60ch;
     }
 
-    .reasons {
-      margin-top: 28px;
-      display: grid;
-      gap: 14px;
-    }
-
-    .reason {
-      background: var(--white);
-      border: 1px solid rgba(0,0,0,0.08);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 18px 20px;
+    .hero-actions {
       display: flex;
-      gap: 14px;
-      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
     }
 
-    .reason .check {
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
       font-weight: 700;
-      color: var(--blue);
-      font-size: 1.1rem;
-      margin-top: 2px;
+      border: 1px solid transparent;
+      transition: 180ms ease;
     }
 
-    .reason p {
-      margin: 0;
-      color: rgba(0,0,0,0.75);
-      font-size: 1.03rem;
-    }
-
-    .contact-box {
-      position: relative;
-      overflow: hidden;
+    .btn-primary {
       background: var(--blue);
       color: var(--white);
-      border-radius: var(--radius);
-      padding: 34px;
-      box-shadow: 0 18px 40px rgba(42, 80, 163, 0.28);
     }
 
-    .contact-box::before {
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background: #22478f;
+    }
+
+    .btn-secondary {
+      border-color: var(--line);
+      background: var(--white);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .hero-point {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--soft);
+      border-left: 4px solid var(--blue);
+    }
+
+    .hero-point strong {
+      display: block;
+      margin-bottom: 8px;
+      font-family: Tahoma, Verdana;
+      font-size: 0.98rem;
+    }
+
+    .hero-point span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .hero-panel {
+      padding: 22px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .evidence-photo {
+      position: relative;
+      min-height: 380px;
+      overflow: hidden;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: #dce3ed;
+    }
+
+    .evidence-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .evidence-photo::after {
       content: "";
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 96px;
-      height: 100%;
-      background: rgba(255,255,255,0.1);
-      clip-path: polygon(0 0, 100% 0, 45% 100%, 0 100%);
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.62) 100%);
     }
 
-    .contact-box > * { position: relative; }
-    .contact-box .eyebrow { color: rgba(255,255,255,0.5); }
-    .contact-box h3 {
-      margin: 14px 0 0;
-      font-size: 2.2rem;
+    .evidence-note {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 22px;
+      z-index: 1;
+      color: var(--white);
+    }
+
+    .evidence-note strong {
+      display: block;
+      font-family: Tahoma, Verdana;
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .evidence-note p {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .data-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .data-item {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--soft);
+      border-top: 3px solid var(--red);
+    }
+
+    .data-item strong {
+      display: block;
+      font-family: Tahoma, Verdana;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .data-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .section {
+      padding: 28px 0;
+    }
+
+    .section-head {
+      display: grid;
+      gap: 10px;
+      max-width: 760px;
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3vw, 2.5rem);
+      line-height: 1.12;
+    }
+
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .focus-card {
+      padding: 24px;
+    }
+
+    .focus-card h3,
+    .project-card h3,
+    .method-card h3,
+    .info-block h4 {
+      margin: 0;
+      font-family: Tahoma, Verdana;
+      font-size: 1.05rem;
+      line-height: 1.35;
+    }
+
+    .focus-card p,
+    .method-card p,
+    .project-card p,
+    .project-meta-row span,
+    .info-block p,
+    .info-block li,
+    .contact-row span {
+      color: var(--muted);
+      line-height: 1.72;
+      font-size: 0.95rem;
+    }
+
+    .focus-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 14px;
+      border-radius: 999px;
+      background: rgba(42, 80, 163, 0.1);
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .method-card {
+      padding: 28px;
+    }
+
+    .method-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .method-item {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--soft);
+      border-left: 4px solid var(--blue);
+    }
+
+    .method-item strong {
+      display: block;
+      font-family: Tahoma, Verdana;
+      margin-bottom: 6px;
+    }
+
+    .projects-note {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 72ch;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .project-card {
+      overflow: hidden;
+    }
+
+    .project-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .project-card-body {
+      padding: 20px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .project-card h3 {
+      font-size: 1.12rem;
+    }
+
+    .project-tag {
+      color: var(--blue);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
+    }
+
+    .project-card-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .project-card-meta span {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      color: var(--red);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .project-list {
+      display: grid;
+      gap: 22px;
+      margin-top: 30px;
+    }
+
+    .project-section {
+      padding: 28px;
+    }
+
+    .project-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 300px) minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .project-label {
+      margin: 0 0 10px;
+      color: var(--red);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .project-title {
+      font-size: 1.75rem;
       line-height: 1.1;
     }
 
-    .contact-box .line { margin-top: 18px; }
+    .project-subtitle {
+      margin: 10px 0 18px;
+      color: var(--blue);
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
 
-    .contact-box p {
-      margin-top: 24px;
-      color: rgba(255,255,255,0.86);
-      font-size: 1.08rem;
+    .project-meta {
+      display: grid;
+      gap: 0;
+      margin-top: 20px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .project-meta-row {
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .project-meta-row:first-child {
+      border-top: 0;
+    }
+
+    .project-meta-row strong,
+    .contact-row strong {
+      display: block;
+      margin-bottom: 6px;
+      font-family: Tahoma, Verdana;
+      font-size: 0.92rem;
+    }
+
+    .project-result {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: rgba(42, 80, 163, 0.06);
+      border-left: 4px solid var(--blue);
+    }
+
+    .project-result strong {
+      display: block;
+      margin-bottom: 8px;
+      font-family: Tahoma, Verdana;
+    }
+
+    .project-result p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 0.95rem;
+    }
+
+    .project-description {
+      margin: 0;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .info-block {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: var(--soft);
+      border: 1px solid var(--line);
+    }
+
+    .info-block h4 {
+      margin-bottom: 12px;
+    }
+
+    .info-block ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .gallery figure {
+      margin: 0;
+    }
+
+    .gallery-trigger {
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .gallery-frame {
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: #d9dde4;
+    }
+
+    .gallery-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 200ms ease;
+    }
+
+    .gallery-trigger:hover .gallery-frame img,
+    .gallery-trigger:focus-visible .gallery-frame img {
+      transform: scale(1.03);
+    }
+
+    .gallery figcaption {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: 18px;
+    }
+
+    .contact-card {
+      padding: 30px;
+    }
+
+    .contact-card.primary {
+      background: linear-gradient(180deg, rgba(42, 80, 163, 0.98) 0%, rgba(26, 56, 117, 1) 100%);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .contact-card.primary .eyebrow,
+    .contact-card.primary .contact-copy,
+    .contact-card.primary .contact-row span,
+    .contact-card.primary .legal-note,
+    .contact-card.primary a {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .contact-card.primary .contact-title {
+      color: var(--white);
     }
 
     .contact-list {
       display: grid;
-      gap: 12px;
-      margin-top: 24px;
-      font-weight: 700;
-      font-size: 1.05rem;
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .contact-row {
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .legal-note {
+      margin-top: 22px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.1);
+      font-size: 0.9rem;
+      line-height: 1.7;
     }
 
     footer {
-      background: var(--black);
-      color: var(--white);
-      padding: 24px 0;
+      background: #0f1624;
+      color: rgba(255, 255, 255, 0.88);
+      padding: 28px 0 34px;
+      border-top: 4px solid var(--red);
     }
 
     .footer-inner {
+      display: grid;
+      gap: 8px;
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.82);
+    }
+
+    .lightbox.is-open {
       display: flex;
+    }
+
+    .lightbox-inner {
+      width: min(980px, 100%);
+      max-height: 100%;
+      overflow: auto;
+      border-radius: 20px;
+      background: var(--white);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22);
+    }
+
+    .lightbox-top {
+      display: flex;
+      align-items: center;
       justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-      color: rgba(255,255,255,0.82);
+      gap: 12px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
     }
 
-    @media (max-width: 1024px) {
+    .lightbox-top strong {
+      font-family: Tahoma, Verdana;
+      font-size: 1rem;
+    }
+
+    .lightbox-close {
+      border: 0;
+      background: var(--soft);
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+
+    .lightbox-media {
+      background: #e6eaf0;
+    }
+
+    .lightbox-media img {
+      width: 100%;
+      height: auto;
+    }
+
+    .lightbox-caption {
+      padding: 18px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 1040px) {
       .hero-grid,
-      .grid-2,
-      .dark-grid,
-      .why-contact { grid-template-columns: 1fr; }
+      .method-grid,
+      .contact-grid,
+      .project-layout {
+        grid-template-columns: 1fr;
+      }
 
-      .projects { grid-template-columns: 1fr; }
-      .services { grid-template-columns: 1fr; }
-      .hero-copy { padding: 64px 0 48px; }
-      .hero-visual { min-height: 340px; }
+      .focus-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-title {
+        max-width: 14ch;
+      }
     }
 
-    @media (max-width: 640px) {
-      .container { width: min(var(--max), calc(100% - 24px)); }
-      .topbar-inner { padding: 18px 0; }
-      .brand h1 { font-size: 1.7rem; }
-      .brand .sub { font-size: 0.85rem; }
-      .hero p, .lead { font-size: 1rem; }
-      .service, .card, .contact-box, .project-body { padding: 22px; }
-      .nav a { padding: 14px 12px; font-size: 0.74rem; }
-      .footer-inner { font-size: 0.8rem; }
+    @media (max-width: 720px) {
+      .header-inner,
+      .header-tools,
+      .nav {
+        justify-content: flex-start;
+      }
+
+      .header-meta {
+        text-align: left;
+      }
+
+      .hero-copy,
+      .hero-panel,
+      .project-section,
+      .contact-card,
+      .method-card {
+        padding: 22px;
+      }
+
+      .hero-points,
+      .focus-grid,
+      .info-grid,
+      .data-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .project-grid,
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-logo {
+        width: 72px;
+      }
+
+      .brand-name {
+        font-size: 1.45rem;
+      }
+
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .evidence-photo {
+        min-height: 300px;
+      }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand">
-        <img src="logo-ayvise.png" alt="Logo corporativo AYVISE" style="width: 220px; height: auto; display: block;" />
-        <div>
-          <h1>AYVISE</h1>
-          <div class="sub">INGENIERÍA</div>
-          <div class="desc">Geotecnia · Estructuras · Cimentaciones</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio de AYV">
+        <img class="brand-logo" src="logo-ayvise.png" alt="Logotipo corporativo de AYV">
+        <div class="brand-copy">
+          <p class="brand-name">AYV</p>
+          <p class="brand-line">Geotecnia · Estructuras · Cimentaciones</p>
         </div>
-      </div>
-      <div class="contact-mini">
-        <strong>direccion@ayvise.com</strong>
-        <strong>administracion@ayvise.com</strong>
-        <strong>222 126 67 66</strong>
+      </a>
+
+      <div class="header-tools">
+        <div class="header-meta">
+          <span>Ayv Construcciones S.A. de C.V.</span>
+          <span>Puebla, Puebla · Tecamachalco, Puebla</span>
+          <span>ayvise.com</span>
+        </div>
+
+        <nav class="nav" aria-label="Navegación principal">
+          <a href="#inicio">Inicio</a>
+          <a href="#criterio">Criterio</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
       </div>
     </div>
-    <nav class="nav">
-      <div class="container nav-inner">
-        <a class="home" href="#inicio">Inicio</a>
-        <a href="#perfil">Perfil</a>
-        <a href="#servicios">Servicios</a>
-        <a href="#enfoque">Enfoque</a>
-        <a href="#proyectos">Proyectos</a>
-        <a href="#contacto">Contacto</a>
-      </div>
-    </nav>
   </header>
 
   <main>
     <section id="inicio" class="hero">
       <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow">Firma técnica especializada</div>
-          <h2>Ingeniería que conecta <span class="blue">suelo</span>, <span class="red">cimentación</span> y estructura.</h2>
-          <div class="line"></div>
-          <p>Soluciones geotécnicas y estructurales enfocadas en comportamiento real del subsuelo, definición de cimentaciones y criterios integrales de diseño.</p>
-          <div class="cta">
-            <a class="btn btn-primary" href="#servicios">Ver servicios</a>
+        <article class="panel hero-copy">
+          <p class="eyebrow">Ingeniería aplicada</p>
+          <h1 class="hero-title">No todos los proyectos son iguales, pero todos se analizan con el <span class="accent">mismo rigor técnico.</span></h1>
+          <p class="hero-lead">
+            AYV documenta, interpreta y resuelve proyectos donde la mecánica de suelos,
+            la geotecnia, la estructura y la cimentación deben entenderse como un sistema.
+            El énfasis no está en prometer de todo, sino en abordar cada caso con criterio,
+            análisis técnico y responsabilidad constructiva.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#proyectos">Ver proyectos representativos</a>
             <a class="btn btn-secondary" href="#contacto">Contacto</a>
           </div>
-        </div>
-        <div class="hero-visual">
-          <div class="hero-placeholder">Aquí puede integrarse la imagen principal de obra, supervisión o proyecto emblemático.</div>
-        </div>
+
+          <div class="hero-points">
+            <div class="hero-point">
+              <strong>Mecánica de suelos y geotecnia</strong>
+              <span>Exploración, caracterización del subsuelo y criterios de cimentación con base en evidencia real de campo.</span>
+            </div>
+
+            <div class="hero-point">
+              <strong>Interacción suelo–estructura</strong>
+              <span>La lectura técnica no separa el terreno del sistema resistente cuando ambos condicionan el comportamiento del proyecto.</span>
+            </div>
+
+            <div class="hero-point">
+              <strong>Estructuras y cimentaciones</strong>
+              <span>Diseño, evaluación y rehabilitación con atención a daños, deformaciones, capacidad de carga y condiciones de desplante.</span>
+            </div>
+
+            <div class="hero-point">
+              <strong>Ejecución técnica de obra</strong>
+              <span>Seguimiento y control de condiciones reales de obra para sostener decisiones viables y ejecutables.</span>
+            </div>
+          </div>
+        </article>
+
+        <aside class="panel hero-panel">
+          <div class="evidence-photo">
+            <img src="img/estacion-1.jpg.jpg" alt="Registro técnico de campo en proyecto de infraestructura">
+            <div class="evidence-note">
+              <strong>Evidencia técnica, no imagen decorativa</strong>
+              <p>Las fotografías del sitio funcionan como respaldo de exploración, revisión, ejecución y contexto de obra.</p>
+            </div>
+          </div>
+
+          <div class="data-strip" aria-label="Datos clave">
+            <div class="data-item">
+              <strong>Especialidad</strong>
+              <span>Geotecnia, estructuras, cimentaciones e interacción suelo–estructura.</span>
+            </div>
+
+            <div class="data-item">
+              <strong>Zona de atención</strong>
+              <span>Puebla, Puebla y Tecamachalco, Puebla.</span>
+            </div>
+
+            <div class="data-item">
+              <strong>Dominio</strong>
+              <span>ayvise.com</span>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <section id="perfil" class="section-soft">
-      <div class="container grid-2">
-        <div>
-          <div class="eyebrow">Perfil</div>
-          <h3 class="title">AYVISE Ingeniería</h3>
-          <p class="lead">Firma orientada a geotecnia, estructuras y diseño de cimentaciones con énfasis en interacción suelo–estructura.</p>
-        </div>
-        <div class="card">
-          <p class="lead" style="margin-top:0;">
-            AYVISE integra exploración, interpretación de información de campo, análisis geotécnico y criterio estructural para respaldar decisiones de proyecto con una visión técnica completa. El objetivo no es emitir recomendaciones aisladas, sino definir soluciones consistentes con el comportamiento real del sitio y la respuesta esperada de la estructura.
+    <section id="criterio" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Criterio técnico</p>
+          <h2 class="section-title">La experiencia se presenta con orden, contexto y evidencia.</h2>
+          <p class="section-copy">
+            La página está estructurada para mostrar proyectos reales de distinta naturaleza sin
+            recurrir a mensajes genéricos. Cada caso se presenta como una decisión técnica: se reconoce
+            el sitio, se interpreta el comportamiento del sistema y se definen soluciones compatibles
+            con la obra y con su contexto.
           </p>
         </div>
-      </div>
-    </section>
 
-    <section id="servicios" class="section">
-      <div class="container section-center">
-        <div class="eyebrow">Servicios principales</div>
-        <h3 class="title">Capacidades técnicas</h3>
-        <div class="line"></div>
-        <div class="services">
-          <article class="service">
-            <div class="service-icon">▣</div>
-            <div>
-              <h4>Ingeniería geotécnica</h4>
-              <p>Estudios de mecánica de suelos, exploración geotécnica, ensayes de laboratorio, capacidad de carga y análisis de asentamientos.</p>
-            </div>
+        <div class="focus-grid">
+          <article class="focus-card">
+            <span class="focus-index">01</span>
+            <h3>Lectura del terreno</h3>
+            <p>Exploración, ensayes, caracterización de materiales y definición del modelo geotécnico.</p>
           </article>
-          <article class="service">
-            <div class="service-icon">◫</div>
-            <div>
-              <h4>Diseño de cimentaciones</h4>
-              <p>Diseño de zapatas, losas, pilas y pilotes; revisión y compatibilización con criterios estructurales y geotécnicos.</p>
-            </div>
+
+          <article class="focus-card">
+            <span class="focus-index">02</span>
+            <h3>Respuesta estructural</h3>
+            <p>Diagnóstico, diseño y revisión de elementos estructurales con base en comportamiento real.</p>
           </article>
-          <article class="service">
-            <div class="service-icon">△</div>
-            <div>
-              <h4>Interacción suelo–estructura</h4>
-              <p>Modelación del sistema suelo–cimentación–estructura, módulos de reacción y análisis de asentamientos diferenciales.</p>
-            </div>
+
+          <article class="focus-card">
+            <span class="focus-index">03</span>
+            <h3>Criterio de cimentación</h3>
+            <p>Capacidad de carga, asentamientos y recomendaciones de desplante ajustadas al proyecto.</p>
           </article>
-          <article class="service">
-            <div class="service-icon">▤</div>
-            <div>
-              <h4>Diseño y revisión estructural</h4>
-              <p>Análisis y diseño de elementos estructurales con integración de criterios geotécnicos y de desempeño real.</p>
-            </div>
+
+          <article class="focus-card">
+            <span class="focus-index">04</span>
+            <h3>Ejecución responsable</h3>
+            <p>Seguimiento en campo y control de condiciones de obra para sostener soluciones ejecutables.</p>
           </article>
         </div>
-      </div>
-    </section>
 
-    <section id="enfoque" class="dark">
-      <div class="container dark-grid">
-        <div>
-          <div class="eyebrow">Enfoque</div>
-          <h3 class="title">Diferenciación técnica</h3>
-          <div class="line"></div>
-          <p class="lead">El valor de AYVISE no está en ofrecer servicios genéricos, sino en integrar geotecnia y estructura como un solo criterio de decisión para proyecto.</p>
-        </div>
-        <div class="focus-list">
-          <div class="focus-item"><span class="dot" style="background: var(--blue);"></span><p>Integración entre geotecnia y estructura.</p></div>
-          <div class="focus-item"><span class="dot" style="background: var(--red);"></span><p>Soluciones de cimentación respaldadas por análisis técnico.</p></div>
-          <div class="focus-item"><span class="dot" style="background: var(--blue);"></span><p>Criterio aplicado al comportamiento real del subsuelo.</p></div>
-          <div class="focus-item"><span class="dot" style="background: var(--red);"></span><p>Comunicación clara para clientes, proyectistas y supervisión.</p></div>
+        <div class="method-grid">
+          <article class="method-card">
+            <p class="eyebrow">Mensaje central</p>
+            <h2 class="section-title">Capacidad técnica real, sin discurso inflado.</h2>
+            <p class="section-copy">
+              AYV no se presenta como un despacho que “hace todo”. Se presenta como una práctica
+              técnica con afinidad clara por la mecánica de suelos, la geotecnia, las estructuras,
+              las cimentaciones y la ejecución de obra cuando el análisis exige integrar variables
+              del terreno y del sistema estructural.
+            </p>
+          </article>
+
+          <article class="method-card">
+            <p class="eyebrow">Forma de trabajo</p>
+            <div class="method-list">
+              <div class="method-item">
+                <strong>1. Reconocer el contexto</strong>
+                <p>Se revisan sitio, accesos, entorno, etapa del proyecto y condiciones reales observables.</p>
+              </div>
+
+              <div class="method-item">
+                <strong>2. Interpretar el comportamiento</strong>
+                <p>Se relacionan hallazgos del subsuelo con la respuesta estructural esperada y con el sistema de cimentación.</p>
+              </div>
+
+              <div class="method-item">
+                <strong>3. Definir una salida viable</strong>
+                <p>Las recomendaciones se orientan a soluciones justificadas, ejecutables y técnicamente responsables.</p>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
     <section id="proyectos" class="section">
-      <div class="container section-center">
-        <div class="eyebrow">Proyectos</div>
-        <h3 class="title">Líneas de experiencia</h3>
-        <div class="line"></div>
-        <div class="projects">
-          <article class="project">
-            <div class="project-media">Imagen / evidencia técnica 1</div>
-            <div class="project-body">
-              <h4>Infraestructura de transporte</h4>
-              <div class="subline">Exploración, parámetros de diseño y soporte geotécnico</div>
-              <p>Participación en evaluación de condiciones de subsuelo, interpretación de información de campo y revisión de soluciones de cimentación.</p>
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Proyectos representativos</p>
+          <h2 class="section-title">Experiencia real en campo, evaluación y ejecución.</h2>
+          <p class="projects-note">Proyectos de distinta escala y naturaleza, abordados con el mismo criterio: diagnóstico preciso, análisis técnico y soluciones ejecutables.</p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card">
+            <img src="img/abc-5.jpg.jpg" alt="Imagen principal del Proyecto ABC">
+            <div class="project-card-body">
+              <span class="project-tag">Proyecto 01</span>
+              <h3>Proyecto ABC</h3>
+              <p>Diagnóstico técnico de daños y rehabilitación estructural abordados desde la interacción suelo–estructura.</p>
+              <div class="project-card-meta">
+                <span>Puebla, Puebla</span>
+                <span>Rehabilitación</span>
+              </div>
+              <a class="project-link" href="#abc">Ver ficha técnica</a>
             </div>
           </article>
-          <article class="project">
-            <div class="project-media">Imagen / evidencia técnica 2</div>
-            <div class="project-body">
-              <h4>Edificación y desarrollos</h4>
-              <div class="subline">Estudios geotécnicos para proyectos habitacionales y comerciales</div>
-              <p>Definición de estratigrafía, capacidad de carga, asentamientos y recomendaciones de cimentación para estructuras de concreto y acero.</p>
+
+          <article class="project-card">
+            <img src="img/estacion-2.jpg.jpg" alt="Imagen principal de Estación de Servicio">
+            <div class="project-card-body">
+              <span class="project-tag">Proyecto 02</span>
+              <h3>Estación de Servicio</h3>
+              <p>Proyecto integral con gestión técnica, topografía, geotecnia, acceso carretero y acompañamiento de obra.</p>
+              <div class="project-card-meta">
+                <span>Puebla, Puebla</span>
+                <span>Infraestructura</span>
+              </div>
+              <a class="project-link" href="#estacion">Ver ficha técnica</a>
             </div>
           </article>
-          <article class="project">
-            <div class="project-media">Imagen / evidencia técnica 3</div>
-            <div class="project-body">
-              <h4>Revisión técnica de proyectos</h4>
-              <div class="subline">Compatibilización entre modelo estructural y condiciones geotécnicas</div>
-              <p>Acompañamiento en interpretación, revisión y ajuste de criterios de diseño con enfoque integral suelo–cimentación–estructura.</p>
+
+          <article class="project-card">
+            <img src="img/julio-4.jpg.jpg" alt="Imagen principal del Proyecto Julio">
+            <div class="project-card-body">
+              <span class="project-tag">Proyecto 03</span>
+              <h3>Proyecto Julio</h3>
+              <p>Integración de geotecnia, diseño estructural y ejecución de obra con seguimiento técnico.</p>
+              <div class="project-card-meta">
+                <span>Puebla, Puebla</span>
+                <span>Ejecución</span>
+              </div>
+              <a class="project-link" href="#julio">Ver ficha técnica</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <img src="img/cj-1.jpg.jpg" alt="Imagen principal del Proyecto CJ">
+            <div class="project-card-body">
+              <span class="project-tag">Proyecto 04</span>
+              <h3>Proyecto CJ</h3>
+              <p>Evaluación geotécnica para desarrollo comercial–habitacional en zona urbana consolidada.</p>
+              <div class="project-card-meta">
+                <span>Puebla, Puebla</span>
+                <span>Estudio geotécnico</span>
+              </div>
+              <a class="project-link" href="#cj">Ver ficha técnica</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <img src="img/xalitzintla-2.jpg.jpg" alt="Imagen principal del proyecto Xalitzintla">
+            <div class="project-card-body">
+              <span class="project-tag">Proyecto 05</span>
+              <h3>Xalitzintla</h3>
+              <p>Infraestructura educativa comunitaria con evaluación geotécnica para gradas en jardín de niños.</p>
+              <div class="project-card-meta">
+                <span>Santiago Xalitzintla, Puebla</span>
+                <span>Comunitario</span>
+              </div>
+              <a class="project-link" href="#xalitzintla">Ver ficha técnica</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="project-list">
+          <article id="abc" class="project-section">
+            <div class="project-layout">
+              <aside>
+                <p class="project-label">Proyecto 01</p>
+                <h3 class="project-title">Proyecto ABC</h3>
+                <p class="project-subtitle">Evaluación geotécnica y rehabilitación estructural</p>
+                <p class="project-summary">
+                  Intervención orientada al diagnóstico de daños y al diseño de una estrategia de
+                  rehabilitación que entiende la edificación existente como un sistema suelo–estructura.
+                </p>
+
+                <div class="project-meta">
+                  <div class="project-meta-row">
+                    <strong>Ubicación</strong>
+                    <span>Puebla, Puebla</span>
+                  </div>
+                  <div class="project-meta-row">
+                    <strong>Estatus</strong>
+                    <span>Diagnóstico concluido y ejecución parcial de rehabilitación</span>
+                  </div>
+                  <div class="project-meta-row">
+                    <strong>Especialidad</strong>
+                    <span>Geotecnia, evaluación estructural y adecuación de cimentación</span>
+                  </div>
+                </div>
+
+                <div class="project-result">
+                  <strong>Resultado</strong>
+                  <p>Se estableció una ruta técnica de intervención para estabilizar el comportamiento del sistema y ejecutar trabajos prioritarios de rehabilitación con base en evidencia de campo.</p>
+                </div>
+              </aside>
+
+              <div>
+                <p class="project-description">
+                  Evaluación integral de una edificación existente con daños estructurales, abordando el
+                  problema desde la interacción suelo–estructura. El proyecto incluyó la caracterización del
+                  subsuelo, análisis estructural y desarrollo de una estrategia de rehabilitación basada en el
+                  diagnóstico técnico del comportamiento del sistema.
+                </p>
+
+                <div class="info-grid">
+                  <div class="info-block">
+                    <h4>Alcance</h4>
+                    <ul>
+                      <li>Inspección estructural y diagnóstico de daños.</li>
+                      <li>Exploración geotécnica, ensayes de campo y laboratorio.</li>
+                      <li>Diseño de refuerzo estructural y propuesta de adecuación de cimentación.</li>
+                      <li>Ejecución parcial de trabajos de rehabilitación.</li>
+                    </ul>
+                  </div>
+
+                  <div class="info-block">
+                    <h4>Aspectos técnicos relevantes</h4>
+                    <ul>
+                      <li>Lectura conjunta del daño estructural y de la condición de apoyo.</li>
+                      <li>Definición de refuerzos a partir del diagnóstico, no de soluciones genéricas.</li>
+                      <li>Compatibilidad entre rehabilitación estructural y respuesta de cimentación.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="gallery">
+                  <figure>
+                    <button type="button" class="gallery-trigger" data-full="img/abc-1.jpg.jpg" data-caption="Inspección de elementos existentes y registro visual del estado estructural en el Proyecto ABC.">
+                      <div class="gallery-frame">
+                        <img src="img/abc-1.jpg.jpg" alt="Inspección estructural del Proyecto ABC" loading="lazy">
+                      </div>
+                    </button>
+                    <figcaption>Registro de daños y condición real de la estructura existente.</figcaption>
+                  </figure>
+
+                  <figure>
+                    <button type="button" class="gallery-trigger" data-full="img/abc-2.jpg.jpg" data-caption="Detalle observado para correlacionar daño, material y criterio de intervención.">
+                      <div class="gallery-frame">
+                        <img src="img/abc-2.jpg.jpg" alt="Detalle de daño y material en el Proyecto ABC" loading="lazy">
+                      </div>
+                    </button>
+                    <figcaption>La rehabilitación parte de evidencia precisa, no de supuestos.</figcaption>
+                  </figure>
+
+                  <figure>
+                    <button type="button" class="gallery-trigger" data-full="img/abc-3.jpg.jpg" data-caption="Revisión técnica de superficie y condición constructiva durante la evaluación del edificio.">
+                      <div class="gallery-frame">
+                        <img src="img/abc-3.jpg.jpg" alt="Revisión de superficie en el Proyecto ABC" loading="lazy">
+                      </div>
+                    </button>
+                    <figcaption>Observación directa para definir prioridades de refuerzo.</figcaption>
+                  </figure>
+
+                  <figure>
+                    <button type="button" class="gallery-trigger" data-full="img/abc-4.jpg.jpg" data-caption="Medición y verificación en campo como respaldo del diagnóstico estructural y geotécnico.">
+                      <div class="gallery-frame">
+                        <img src="img/abc-4.jpg.jpg" alt="Medición técnica en campo del Proyecto ABC" loading="lazy">
+                      </div>
+                    </button>
+                    <figcaption>La decisión técnica se sostiene con verificación de sitio.</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article id="estacion" class="project-section">
+            <div class="project-layout">
+              <aside>
+                <p class="project-label">Proyecto 02</p>
+                <h3 class="project-title">Estación de Servicio</h3>
+                <p class="project-subtitle">Proyecto integral</p>
+                <p class="project-summary">
+                  Evaluación e integración técnica para infraestructura en operación, con atención a sitio,
+                  acceso, topografía, geotecnia y compatibilidad con elementos existentes.
+                </p>
+
+                <div class="project-meta">
+                  <div class="project-meta-row">
+                    <strong>Ubicación</strong>
+                    <span>Puebla, Puebla</span>
+                  </div>
+                  <div class="project-meta-row">
+                    <strong>Estatus</strong>
+                    <span>Criterios de diseño e integración técnica definidos</span>
+                  </div>
+                  <div class="project-meta-row">
+                    <strong>Especialidad</strong>
+                    <span>Topografía, geotecnia, accesos e infraestructura de servicio</span>
+                  </div>
+                </div>
+
+                <div class="project-result">
+                  <strong>Resultado</strong>
+                  <p>Se integró una base técnica para la implantación, el acceso y la solución constructiva del proyecto, manteniendo coherencia con la infraestructura existente.</p>
+                </div>
+              </aside>
+
+              <div>
+                <p class="project-description">
+                  Evaluación técnica integral para estación de servicio y acceso carretero, incluyendo
+                  gestión técnica, permisos, trabajos de campo, topografía, geotecnia y criterios de diseño
+                  para infraestructura en operación.
+                </p>
+
+                <div class="info-grid">
+                  <div class="info-block">
+                    <h4>Alcance</h4>
+                    <ul>
+                      <li>Gestión técnica y acompañamiento para permisos del proyecto.</li>
+                      <li>Levantamiento topográfico.</li>
+                      <li>Exploración geotécnica mediante pozos a cielo abierto.</li>
+                      <li>Caracterización de materiales y criterios constructivos.</li>
+                      <li>Integración con infraestructura existente y acceso carretero.</li>
+                    </ul>
+                  </div>
+
+                  <div class="info-block">
+                    <h4>Aspectos técnicos relevantes</h4>
+                    <ul>
+                      <li>Coordinación entre topografía, geotecnia y criterios de implantación.</li>
+                      <li>Definición de pavimento y estructura considerando operación e integración existente.</li>
+                      <li>Lectura del sitio para resolver accesos, niveles y constructibilidad.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="gallery">
+                  <figure>
+                    <button type="button" class="gallery-trigger" data-full="img/estacion-1.jpg.jpg" data-caption="Reconocimiento de campo y verificación del contexto para proyecto integral de estación de servicio.">
+                      <div class="gallery-frame">
+                        <img src="img/estacion-1.jpg.jpg" alt="Reconocimiento de campo en Estación de Servicio" loading="lazy">
+                      </div>
+                    </button>
+                    <figcaption>La implantación del proyecto parte del entendimiento directo del sitio.</figcaption>
+                  </figure>
+
+                  <figure>
+                    <button type="button" class="gallery-trigger" data-full="img/estacion-2.jpg.jpg" data-caption="Pozo a cielo abierto para exploración geotécnica y control de estratos en el proyecto.">
+                      <div class="gallery-frame">
+                        <img src="img/estacion-2.jpg.jpg" alt="Pozo a cielo abierto en Estación de Servicio" loading="lazy">
+                      </div>
+                    </button>
+                    <figcaption>Exploración geotécnica como base de criterios de cimentación y pavimento.</figcaption>
+                  </figure>
+
+                  <figure>
+                    <button type="button" class="gallery-trigger" data-full="img/estacion-3.jpg.jpg" data-caption="Registro técnico del material y de la etapa de observación en obra para la estación de servicio.">
+                      <div class="gallery-frame">
+                        <img src="img/estacion-3.jpg.jpg" alt="Registro técnico de excavación en Estación de Servicio" loading="lazy">
+                      </div>
+                    </button>
+                    <figcaption>Documentación del terreno y de las condiciones observadas en campo.</figcaption>
+                  </figure>
+
+                  <figure>
+                    <button type="button" class="gallery-trigger" data-full="img/estacion-4.jpg.jpg" data-caption="Vista complementaria de estratos y condición de desplante para el proyecto integral.">
+                      <div class="gallery-frame">
+                        <img src="img/estacion-4.jpg.jpg" alt="Condición de estratos en Estación de Servicio" loading="lazy">
+                      </div>
+                    </button>
+                    <figcaption>La integración técnica depende de leer correctamente el soporte real.</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article id="julio" class="project-section">
+            <div class="project-layout">
+              <aside>
+                <p class="project-label">Proyecto 03</p>
+                <h3 class="project-title">Proyecto Julio</h3>
+                <p class="project-subtitle">Proyecto integral</p>
+                <p class="project-summary">
+                  Caso desarrollado desde el estudio del subsuelo y el diseño estructural hasta la ejecución,
+                  manteniendo continuidad técnica durante el proceso constructivo.
+                </p>
+
+                <div class="project-meta">
+                  <div class="project-meta-row">
+                    <strong>Ubicación</strong>
+                    <span>Puebla, Puebla</span>
+                  </div>
+                  <div class="project-meta-row">
+                    <strong>Estatus</strong>
+                    <span>Desarrollo integral con seguimiento técnico en ejecución</span>
+                  </div>
+                  <div class="project-meta-row">
+                    <strong>Especialidad</strong>
+                    <span>Geotecnia, diseño estructural y control de obra</span>
+                  </div>
+                </div>
+
+                <div class="project-result">
+                  <strong>Resultado</strong>
+                  <p>El proyecto conservó continuidad entre estudio, diseño y ejecución, reduciendo decisiones aisladas y ajustando la obra a criterios técnicos verificables.</p>
+                </div>
+              </aside>
+
+              <div>
+                <p class="project-description">
+                  Proyecto integral desarrollado desde la caracterización del subsuelo y diseño estructural
+                  hasta la ejecución de obra, integrando criterios técnicos durante las distintas etapas del
+                  proceso constructivo.
+                </p>
+
+                <div class="info-grid">
+                  <div class="info-block">
+                    <h4>Alcance</h4>
+                    <ul>
+                      <li>Estudio geotécnico y criterios de cimentación.</li>
+                      <li>Diseño estructural.</li>
+                      <li>Seguimiento técnico en ejecución.</li>
+                      <li>Control de condiciones reales de obra.</li>
+                    </ul>
+                  </div>
+
+                  <div class="info-block">
+                    <h4>Aspectos técnicos relevantes</h4>
+                    <ul>
+                      <li>Coordinación entre condiciones del subsuelo y sistema estructural propuesto.</li>
+                      <li>Ajuste de decisiones de obra con base en observación directa y avance real.</li>
+                      <li>Seguimiento de armado, colado y continuidad del sistema resistente.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="gallery">
+                  <figure>
+                    <button type="button" class="gallery-trigger" data-full="img/julio-1.jpg.jpg" data-caption="Frente de trabajo del Proyecto Julio y relación entre ejecución estructural y entorno construido.">
+                      <div class="gallery-frame">
+                        <img src="img/julio-1.jpg.jpg" alt="Frente de trabajo del Proyecto Julio" loading="lazy">
+                      </div>
+                    </button>
+                    <figcaption>El seguimiento técnico incluye lectura del contexto de ejecución.</figcaption>
+                  </figure>
+
+                  <figure>
+                    <button type="button" class="gallery-trigger" data-full="img/julio-2.jpg.jpg" data-caption="Detalle del armado estructural observado en obra durante el Proyecto Julio.">
+                      <div class="gallery-frame">
+                        <img src="img/julio-2.jpg.jpg" alt="Detalle de armado estructural en el Proyecto Julio" loading="lazy">
+                      </div>
+                    </button>
+                    <figcaption>Revisión de armado y continuidad del sistema estructural.</figcaption>
+                  </figure>
+
+                  <figure>
+                    <button type="button" class="gallery-trigger" data-full="img/julio-3.jpg.jpg" data-caption="Elemento estructural previo a colado como parte del control técnico en ejecución.">
+                      <div class="gallery-frame">
+                        <img src="img/julio-3.jpg.jpg" alt="Elemento previo a colado en el Proyecto Julio" loading="lazy">
+                      </div>
+                    </button>
+                    <figcaption>Control geométrico y revisión de habilitado antes de la siguiente etapa.</figcaption>
+                  </figure>
+
+                  <figure>
+                    <button type="button" class="gallery-trigger" data-full="img/julio-4.jpg.jpg" data-caption="Vista general de losa en ejecución y disposición de acero durante el Proyecto Julio.">
+                      <div class="gallery-frame">
+                        <img src="img/julio-4.jpg.jpg" alt="Losa en ejecución del Proyecto Julio" loading="lazy">
+                      </div>
+                    </button>
+                    <figcaption>La ejecución se documenta como parte del criterio de diseño y control.</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article id="cj" class="project-section">
+            <div class="project-layout">
+              <aside>
+                <p class="project-label">Proyecto 04</p>
+                <h3 class="project-title">Proyecto CJ</h3>
+                <p class="project-subtitle">Evaluación geotécnica para desarrollo comercial–habitacional</p>
+                <p class="project-summary">
+                  Estudio geotécnico para un desarrollo de uso mixto en zona urbana consolidada, con énfasis
+                  en deformabilidad del terreno, capacidad de carga y criterios de cimentación.
+                </p>
+
+                <div class="project-meta">
+                  <div class="project-meta-row">
+                    <strong>Ubicación</strong>
+                    <span>Puebla, Puebla</span>
+                  </div>
+                  <div class="project-meta-row">
+                    <strong>Estatus</strong>
+                    <span>Parámetros de diseño y recomendaciones constructivas definidas</span>
+                  </div>
+                  <div class="project-meta-row">
+                    <strong>Especialidad</strong>
+                    <span>Modelo geotécnico, asentamientos y criterios de cimentación</span>
+                  </div>
+                </div>
+
+                <div class="project-result">
+                  <strong>Resultado</strong>
+                  <p>Se obtuvieron parámetros de diseño y lineamientos de cimentación compatibles con las condiciones del sitio y la estructura proyectada.</p>
+                </div>
+              </aside>
+
+              <div>
+                <p class="project-description">
+                  Evaluación geotécnica para un desarrollo de uso mixto en zona urbana consolidada, enfocada
+                  en la caracterización del subsuelo y la definición de criterios de cimentación, considerando
+                  el comportamiento deformacional del terreno y su interacción con la estructura proyectada.
+                </p>
+
+                <div class="info-grid">
+                  <div class="info-block">
+                    <h4>Alcance</h4>
+                    <ul>
+                      <li>Exploración mediante pozos a cielo abierto.</li>
+                      <li>Modelo geotécnico y parámetros de diseño.</li>
+                      <li>Evaluación de capacidad de carga y asentamientos.</li>
+                      <li>Recomendaciones constructivas.</li>
+                    </ul>
+                  </div>
+
+                  <div class="info-block">
+                    <h4>Aspectos técnicos relevantes</h4>
+                    <ul>
+                      <li>Modelo geotécnico enfocado en deformabilidad y respuesta del terreno.</li>
+                      <li>Evaluación de asentamientos como variable de diseño del sistema de cimentación.</li>
+                      <li>Recomendaciones de obra ajustadas a un entorno urbano consolidado.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="gallery">
+                  <figure>
+                    <button type="button" class="gallery-trigger" data-full="img/cj-1.jpg.jpg" data-caption="Frente de excavación y maquinaria durante la exploración del Proyecto CJ.">
+                      <div class="gallery-frame">
+                        <img src="img/cj-1.jpg.jpg" alt="Frente de excavación del Proyecto CJ" loading="lazy">
+                      </div>
+                    </button>
+                    <figcaption>La exploración y la lectura del terreno se documentan desde el inicio.</figcaption>
+                  </figure>
+
+                  <figure>
+                    <button type="button" class="gallery-trigger" data-full="img/cj-2.jpg.jpg" data-caption="Vista general del sitio y condición de desplante observada en el Proyecto CJ.">
+                      <div class="gallery-frame">
+                        <img src="img/cj-2.jpg.jpg" alt="Vista general del sitio del Proyecto CJ" loading="lazy">
+                      </div>
+                    </button>
+                    <figcaption>Condición del sitio y contexto urbano del desarrollo proyectado.</figcaption>
+                  </figure>
+
+                  <figure>
+                    <button type="button" class="gallery-trigger" data-full="img/cj-3.jpg.jpg" data-caption="Estado del terreno y elementos asociados a la etapa de evaluación geotécnica del Proyecto CJ.">
+                      <div class="gallery-frame">
+                        <img src="img/cj-3.jpg.jpg" alt="Estado del terreno en el Proyecto CJ" loading="lazy">
+                      </div>
+                    </button>
+                    <figcaption>Capacidad de carga y asentamientos se leen desde la condición observada.</figcaption>
+                  </figure>
+
+                  <figure>
+                    <button type="button" class="gallery-trigger" data-full="img/cj-4.jpg.jpg" data-caption="Registro complementario del sitio para definir recomendaciones constructivas del Proyecto CJ.">
+                      <div class="gallery-frame">
+                        <img src="img/cj-4.jpg.jpg" alt="Registro complementario del Proyecto CJ" loading="lazy">
+                      </div>
+                    </button>
+                    <figcaption>La evidencia de obra acompaña la formulación del criterio geotécnico.</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article id="xalitzintla" class="project-section">
+            <div class="project-layout">
+              <aside>
+                <p class="project-label">Proyecto 05</p>
+                <h3 class="project-title">Xalitzintla</h3>
+                <p class="project-subtitle">Infraestructura educativa comunitaria</p>
+                <p class="project-summary">
+                  Evaluación geotécnica orientada a una obra comunitaria con escala específica, pero con el
+                  mismo rigor en exploración, capacidad de carga y control de desplante.
+                </p>
+
+                <div class="project-meta">
+                  <div class="project-meta-row">
+                    <strong>Ubicación</strong>
+                    <span>Santiago Xalitzintla, Puebla</span>
+                  </div>
+                  <div class="project-meta-row">
+                    <strong>Estatus</strong>
+                    <span>Evaluación concluida para infraestructura educativa comunitaria</span>
+                  </div>
+                  <div class="project-meta-row">
+                    <strong>Especialidad</strong>
+                    <span>Geotecnia, capacidad de carga y cimentación superficial</span>
+                  </div>
+                </div>
+
+                <div class="project-result">
+                  <strong>Resultado</strong>
+                  <p>El estudio permitió definir criterios de cimentación superficial y control de desplante para una obra funcional y segura en un contexto comunitario.</p>
+                </div>
+              </aside>
+
+              <div>
+                <p class="project-description">
+                  Evaluación geotécnica para la construcción de gradas en un jardín de niños de carácter
+                  comunitario, impulsado por padres de familia con el objetivo de mejorar la infraestructura
+                  educativa del plantel y generar espacios funcionales y seguros.
+                </p>
+
+                <div class="info-grid">
+                  <div class="info-block">
+                    <h4>Alcance</h4>
+                    <ul>
+                      <li>Reconocimiento superficial y exploración geotécnica.</li>
+                      <li>Caracterización del subsuelo y clasificación sísmica.</li>
+                      <li>Evaluación de capacidad de carga y asentamientos.</li>
+                      <li>Recomendaciones de cimentación superficial y control de desplante.</li>
+                    </ul>
+                  </div>
+
+                  <div class="info-block">
+                    <h4>Aspectos técnicos relevantes</h4>
+                    <ul>
+                      <li>Proyecto comunitario con necesidad de solución segura, clara y ejecutable.</li>
+                      <li>Clasificación sísmica y revisión de capacidad de carga para obra educativa.</li>
+                      <li>Recomendaciones adaptadas al contexto local y a la escala del proyecto.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="gallery">
+                  <figure>
+                    <button type="button" class="gallery-trigger" data-full="img/xalitzintla-1.jpg.jpg" data-caption="Frente de trabajo y movimiento inicial de tierras en el proyecto comunitario de Xalitzintla.">
+                      <div class="gallery-frame">
+                        <img src="img/xalitzintla-1.jpg.jpg" alt="Frente de trabajo del proyecto Xalitzintla" loading="lazy">
+                      </div>
+                    </button>
+                    <figcaption>La escala del proyecto cambia, pero no el rigor en la observación del sitio.</figcaption>
+                  </figure>
+
+                  <figure>
+                    <button type="button" class="gallery-trigger" data-full="img/xalitzintla-2.jpg.jpg" data-caption="Pozo de exploración geotécnica para definir condiciones de desplante en Xalitzintla.">
+                      <div class="gallery-frame">
+                        <img src="img/xalitzintla-2.jpg.jpg" alt="Pozo de exploración en Xalitzintla" loading="lazy">
+                      </div>
+                    </button>
+                    <figcaption>Exploración directa del subsuelo para sustentar la cimentación superficial.</figcaption>
+                  </figure>
+
+                  <figure>
+                    <button type="button" class="gallery-trigger" data-full="img/xalitzintla-3.jpg.jpg" data-caption="Contexto local del proyecto educativo comunitario en Xalitzintla.">
+                      <div class="gallery-frame">
+                        <img src="img/xalitzintla-3.jpg.jpg" alt="Contexto local del proyecto Xalitzintla" loading="lazy">
+                      </div>
+                    </button>
+                    <figcaption>El entorno también condiciona decisiones de acceso, nivel y ejecución.</figcaption>
+                  </figure>
+
+                  <figure>
+                    <button type="button" class="gallery-trigger" data-full="img/xalitzintla-4.jpg.jpg" data-caption="Registro complementario del terreno y de la exploración realizada en Xalitzintla.">
+                      <div class="gallery-frame">
+                        <img src="img/xalitzintla-4.jpg.jpg" alt="Registro complementario del terreno en Xalitzintla" loading="lazy">
+                      </div>
+                    </button>
+                    <figcaption>La recomendación de desplante se formula a partir de evidencia del sitio.</figcaption>
+                  </figure>
+                </div>
+              </div>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section-soft">
-      <div class="container why-contact">
-        <div>
-          <div class="eyebrow">Por qué AYVISE</div>
-          <h3 class="title">Razones para elegirnos</h3>
-          <div class="line"></div>
-          <div class="reasons">
-            <div class="reason"><span class="check">✓</span><p>Firma técnica orientada a geotecnia y estructuras, no a servicios genéricos.</p></div>
-            <div class="reason"><span class="check">✓</span><p>Decisiones de cimentación basadas en análisis y no solo en descripción de resultados.</p></div>
-            <div class="reason"><span class="check">✓</span><p>Enfoque en interacción suelo–estructura como criterio diferenciador.</p></div>
-            <div class="reason"><span class="check">✓</span><p>Acompañamiento técnico desde la exploración hasta la interpretación para proyecto.</p></div>
-          </div>
-        </div>
-        <aside id="contacto" class="contact-box">
-          <div class="eyebrow">Contacto</div>
-          <h3>Hablemos de tu proyecto</h3>
-          <div class="line"></div>
-          <p>Si necesitas soporte geotécnico, revisión estructural o definición de criterios de cimentación, podemos ayudarte.</p>
+    <section id="contacto" class="section">
+      <div class="container contact-grid">
+        <article class="contact-card primary">
+          <p class="eyebrow">Contacto</p>
+          <h2 class="contact-title">AYV atiende proyectos con enfoque técnico y criterio de ejecución.</h2>
+          <p class="contact-copy">
+            Si el proyecto requiere evaluar comportamiento del suelo, respuesta estructural,
+            cimentación o seguimiento técnico de obra, el punto de partida es revisar el contexto
+            real y definir si AYV puede aportar una solución responsable.
+          </p>
+
           <div class="contact-list">
-            <div>direccion@ayvise.com</div>
-            <div>administracion@ayvise.com</div>
-            <div>222 126 67 66</div>
+            <div class="contact-row">
+              <strong>Zona de atención</strong>
+              <span>Puebla, Puebla<br>Tecamachalco, Puebla</span>
+            </div>
+
+            <div class="contact-row">
+              <strong>Correo</strong>
+              <span>
+                <a href="mailto:contacto@ayvise.com">contacto@ayvise.com</a><br>
+                <a href="mailto:administracion@ayvise.com">administracion@ayvise.com</a>
+              </span>
+            </div>
+
+            <div class="contact-row">
+              <strong>Teléfono de oficina</strong>
+              <span><a href="tel:+522494226876">249 422 6876</a></span>
+            </div>
+
+            <div class="contact-row">
+              <strong>Teléfono / WhatsApp de trabajo</strong>
+              <span><a href="https://wa.me/522227205685">222 720 5685</a></span>
+            </div>
           </div>
-        </aside>
+
+          <div class="legal-note">
+            <strong>Razón social/legal:</strong> Ayv Construcciones S.A. de C.V.<br>
+            <strong>Dominio:</strong> ayvise.com
+          </div>
+        </article>
+
+        <article class="contact-card">
+          <p class="eyebrow">Qué comunica la página</p>
+          <h2 class="contact-title">Rigor técnico visible, sin sobrecargar el mensaje.</h2>
+          <p class="contact-copy">
+            La estructura del sitio prioriza lectura clara, separación de casos y evidencia de campo.
+            Las imágenes funcionan como respaldo técnico; los textos explican alcance, aspectos relevantes
+            y resultado; y la navegación conduce rápido a la experiencia que realmente puede interesar a un cliente.
+          </p>
+
+          <div class="method-list">
+            <div class="method-item">
+              <strong>Diagnóstico preciso</strong>
+              <p>Se presenta cada proyecto desde el problema técnico, no desde frases comerciales.</p>
+            </div>
+
+            <div class="method-item">
+              <strong>Análisis integrado</strong>
+              <p>Geotecnia, estructuras y cimentaciones se muestran como variables relacionadas, no aisladas.</p>
+            </div>
+
+            <div class="method-item">
+              <strong>Soluciones ejecutables</strong>
+              <p>El contenido transmite criterio para construir, rehabilitar o ajustar, no solo para emitir estudios.</p>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="container footer-inner">
-      <div>Diagonal 18 A Sur #11716-2, Fraccionamiento Los Héroes, Puebla, Pue. C.P. 72580</div>
-      <div>© 2026 AYVISE Ingeniería. Todos los derechos reservados.</div>
+      <div>© 2026 AYV Ingeniería. Todos los derechos reservados.</div>
+      <div>Información legal: Este sitio web es operado por Ayv Construcciones S.A. de C.V.</div>
+      <div>Dominio: ayvise.com</div>
     </div>
   </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Vista ampliada de imagen">
+    <div class="lightbox-inner">
+      <div class="lightbox-top">
+        <strong>Galería técnica</strong>
+        <button class="lightbox-close" type="button" aria-label="Cerrar imagen ampliada">&times;</button>
+      </div>
+      <div class="lightbox-media">
+        <img id="lightbox-image" src="" alt="">
+      </div>
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightbox-image");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+    const closeButton = document.querySelector(".lightbox-close");
+    const triggers = document.querySelectorAll(".gallery-trigger");
+
+    function closeLightbox() {
+      lightbox.classList.remove("is-open");
+      lightbox.setAttribute("aria-hidden", "true");
+      lightboxImage.src = "";
+      lightboxImage.alt = "";
+      lightboxCaption.textContent = "";
+      document.body.style.overflow = "";
+    }
+
+    triggers.forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const image = trigger.querySelector("img");
+        lightboxImage.src = trigger.dataset.full;
+        lightboxImage.alt = image ? image.alt : "";
+        lightboxCaption.textContent = trigger.dataset.caption || "";
+        lightbox.classList.add("is-open");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      });
+    });
+
+    closeButton.addEventListener("click", closeLightbox);
+
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && lightbox.classList.contains("is-open")) {
+        closeLightbox();
+      }
+    });
+  </script>
 </body>
 </html>
